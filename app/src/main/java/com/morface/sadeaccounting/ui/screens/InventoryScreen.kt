@@ -6,6 +6,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
+import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -13,6 +14,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.DialogProperties
 import com.morface.sadeaccounting.data.entities.InventoryEntity
 import com.morface.sadeaccounting.ui.components.EmptyState
 import com.morface.sadeaccounting.viewmodel.AccountingViewModel
@@ -185,7 +187,7 @@ fun InventoryStatCard(
     value: String,
     icon: ImageVector,
     modifier: Modifier = Modifier,
-    isWarning: Boolean = false
+    isWarning: Boolean = false,
 ) {
     Card(modifier = modifier) {
         Row(
@@ -228,7 +230,7 @@ fun InventoryStatCard(
 @Composable
 fun InventoryItem(
     inventory: InventoryEntity,
-    onUpdate: () -> Unit
+    onUpdate: () -> Unit,
 ) {
     val isLowStock = inventory.quantity < inventory.minStock
     val isOutOfStock = inventory.quantity == 0
@@ -322,15 +324,16 @@ fun InventoryItem(
 fun UpdateInventoryDialog(
     inventory: InventoryEntity,
     onDismiss: () -> Unit,
-    onUpdate: (Int) -> Unit
+    onUpdate: (Int) -> Unit,
 ) {
     var newQuantity by remember { mutableStateOf(inventory.quantity.toString()) }
     var newMinStock by remember { mutableStateOf(inventory.minStock.toString()) }
     var quantityError by remember { mutableStateOf(false) }
     var minStockError by remember { mutableStateOf(false) }
 
-    AlertDialog(
-        onDismissRequest = onDismiss
+    BasicAlertDialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(dismissOnClickOutside = false, dismissOnBackPress = true)
     ) {
         Card(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(16.dp)) {
@@ -410,9 +413,11 @@ fun UpdateInventoryDialog(
                                 quantityValue == null -> {
                                     quantityError = true
                                 }
+
                                 minStockValue == null -> {
                                     minStockError = true
                                 }
+
                                 else -> {
                                     // هیچ خطایی وجود ندارد، می‌توانیم به‌روزرسانی کنیم
                                     onUpdate(quantityValue) // اینجا quantityValue قطعاً non-null است

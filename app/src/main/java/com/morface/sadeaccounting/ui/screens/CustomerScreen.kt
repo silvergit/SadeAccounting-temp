@@ -19,7 +19,6 @@ import com.morface.sadeaccounting.ui.dialogs.AddCustomerDialog
 import com.morface.sadeaccounting.viewmodel.AccountingViewModel
 import kotlinx.coroutines.launch
 import android.content.Intent
-import android.net.Uri
 import androidx.compose.foundation.clickable
 import androidx.compose.ui.platform.LocalContext
 import com.morface.sadeaccounting.ui.components.EmptyState

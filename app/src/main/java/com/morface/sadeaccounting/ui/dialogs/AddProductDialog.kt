@@ -11,7 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -30,6 +30,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.DialogProperties
 import com.morface.sadeaccounting.AccountingAppTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -50,8 +51,10 @@ fun AddProductDialog(
     // لیست دسته‌بندی‌های پیش‌فرض
     val categories = listOf("آرایشی", "پوستی", "مویی", "بهداشتی", "رنگ", "ابزار")
 
-    AlertDialog(
-        onDismissRequest = onDismiss
+    BasicAlertDialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(dismissOnClickOutside = false, dismissOnBackPress = true)
+
     ) {
         Card(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(16.dp)) {
@@ -173,9 +176,11 @@ fun AddProductDialog(
                                 name.isEmpty() -> {
                                     nameError = true
                                 }
+
                                 priceValue == null || priceValue <= 0 -> {
                                     priceError = true
                                 }
+
                                 else -> {
                                     // هیچ خطایی وجود ندارد، می‌توانیم اضافه کنیم
                                     onAddProduct(name, priceValue, unit, category)
@@ -196,7 +201,7 @@ fun AddProductDialog(
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
 fun PreviewAddProductDialog_DarkMode() {
-    AccountingAppTheme() {
+    AccountingAppTheme {
         Surface(
             modifier = Modifier.fillMaxSize(),
             color = MaterialTheme.colorScheme.background

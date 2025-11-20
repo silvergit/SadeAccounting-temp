@@ -11,14 +11,10 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.morface.sadeaccounting.AccountingAppTheme
-import com.morface.sadeaccounting.data.AppDatabase
 import com.morface.sadeaccounting.data.entities.InventoryEntity
 import com.morface.sadeaccounting.data.entities.ProductEntity
-import com.morface.sadeaccounting.repository.AccountingRepository
 import com.morface.sadeaccounting.ui.components.EmptyState
 import com.morface.sadeaccounting.ui.dialogs.AddProductDialog
 import com.morface.sadeaccounting.viewmodel.AccountingViewModel

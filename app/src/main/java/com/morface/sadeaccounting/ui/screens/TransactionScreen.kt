@@ -15,6 +15,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -39,7 +40,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.DialogProperties
 import com.morface.sadeaccounting.data.entities.TransactionEntity
+import com.morface.sadeaccounting.ui.dialogs.AddTransactionDialog
 import com.morface.sadeaccounting.viewmodel.AccountingViewModel
 
 // Transaction Screen
@@ -183,80 +186,6 @@ fun TransactionItem(
 
                 IconButton(onClick = onDelete) {
                     Icon(Icons.Default.Delete, "حذف")
-                }
-            }
-        }
-    }
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun AddTransactionDialog(
-    onDismiss: () -> Unit,
-    onAddTransaction: (Double, String, String) -> Unit
-) {
-    var amount by remember { mutableStateOf("") }
-    var description by remember { mutableStateOf("") }
-    var transactionType by remember { mutableStateOf("درآمد") }
-
-    AlertDialog(onDismissRequest = onDismiss) {
-        Card(modifier = Modifier.fillMaxWidth()) {
-            Column(modifier = Modifier.padding(16.dp)) {
-                Text("تراکنش جدید", style = MaterialTheme.typography.headlineSmall)
-
-                Spacer(modifier = Modifier.height(16.dp))
-
-                OutlinedTextField(
-                    value = description,
-                    onValueChange = { description = it },
-                    label = { Text("توضیحات") },
-                    modifier = Modifier.fillMaxWidth()
-                )
-
-                Spacer(modifier = Modifier.height(8.dp))
-
-                OutlinedTextField(
-                    value = amount,
-                    onValueChange = { amount = it },
-                    label = { Text("مبلغ") },
-                    modifier = Modifier.fillMaxWidth()
-                )
-
-                Spacer(modifier = Modifier.height(16.dp))
-
-                Row {
-                    FilterChip(
-                        selected = transactionType == "درآمد",
-                        onClick = { transactionType = "درآمد" },
-                        label = { Text("درآمد") }
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    FilterChip(
-                        selected = transactionType == "هزینه",
-                        onClick = { transactionType = "هزینه" },
-                        label = { Text("هزینه") }
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(24.dp))
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.End
-                ) {
-                    TextButton(onClick = onDismiss) {
-                        Text("لغو")
-                    }
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Button(onClick = {
-                        val amountValue = amount.toDoubleOrNull()
-                        if (amountValue != null && description.isNotEmpty()) {
-                            onAddTransaction(amountValue, description, transactionType)
-                            onDismiss()
-                        }
-                    }) {
-                        Text("افزودن")
-                    }
                 }
             }
         }

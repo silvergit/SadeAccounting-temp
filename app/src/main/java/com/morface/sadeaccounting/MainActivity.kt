@@ -48,7 +48,7 @@ class MainActivity : ComponentActivity() {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AccountingApp(viewModel: AccountingViewModel) {
-    var selectedTab by remember { mutableStateOf(0) }
+    var selectedTab by remember { mutableIntStateOf(0) }
     val tabs = listOf("تراکنش‌ها", "مشتریان", "کالاها", "انبار", "فاکتورها", "گزارشات")
 
     Scaffold(

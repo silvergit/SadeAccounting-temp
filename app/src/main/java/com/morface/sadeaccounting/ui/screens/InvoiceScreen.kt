@@ -16,8 +16,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.morface.sadeaccounting.data.entities.*
 import com.morface.sadeaccounting.ui.components.EmptyState
+import com.morface.sadeaccounting.ui.dialogs.CreateInvoiceDialog
 import com.morface.sadeaccounting.viewmodel.AccountingViewModel
-import java.util.*
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -372,44 +372,3 @@ private fun getStatusText(status: InvoiceStatus): String {
     }
 }
 
-// دیالوگ ایجاد فاکتور (ساده‌شده)
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun CreateInvoiceDialog(
-    customers: List<CustomerEntity>,
-    products: List<ProductEntity>,
-    onDismiss: () -> Unit,
-    onCreateInvoice: (InvoiceType, String, String, List<InvoiceItemEntity>, Double, Double, String?) -> Unit
-) {
-    // پیاده‌سازی ساده برای شروع
-    AlertDialog(
-        onDismissRequest = onDismiss
-    ) {
-        Card(modifier = Modifier.fillMaxWidth()) {
-            Column(modifier = Modifier.padding(16.dp)) {
-                Text(
-                    text = "ایجاد فاکتور جدید",
-                    style = MaterialTheme.typography.headlineSmall
-                )
-
-                Spacer(modifier = Modifier.height(16.dp))
-
-                Text(
-                    text = "این بخش نیاز به پیاده‌سازی کامل دارد",
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-
-                Spacer(modifier = Modifier.height(24.dp))
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.End
-                ) {
-                    TextButton(onClick = onDismiss) {
-                        Text("بستن")
-                    }
-                }
-            }
-        }
-    }
-}
